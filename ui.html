@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Joy's Shop ❤️</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Remix Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet" />
+  <!-- Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet" />
+
+  <style>
+    :root {
+      --cream: #fdf6ee;
+      --blush: #f4c9b0;
+      --rose: #c9736a;
+      --dark: #1e1612;
+      --muted: #7a6a62;
+      --card-bg: #fffaf5;
+      --accent: #e8956d;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--cream);
+      font-family: 'DM Sans', sans-serif;
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    /* ─── NAVBAR ─── */
+    nav {
+      background: var(--cream);
+      border-bottom: 1px solid rgba(201, 115, 106, 0.2);
+      padding: 18px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      backdrop-filter: blur(8px);
+    }
+
+    .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--dark);
+      text-decoration: none;
+      letter-spacing: 0.5px;
+    }
+
+    .logo span {
+      color: var(--rose);
+    }
+
+    .cart-btn {
+      position: relative;
+      background: var(--dark);
+      color: var(--cream);
+      border: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    .cart-btn:hover {
+      background: var(--rose);
+      transform: scale(1.08);
+    }
+
+    .cart-count-badge {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 600;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ─── HERO BANNER ─── */
+    .hero {
+      background: linear-gradient(135deg, #fce8df 0%, #fdf6ee 60%, #fce8df 100%);
+      padding: 72px 6% 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+    }
+
+    .hero-text h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(42px, 6vw, 80px);
+      font-weight: 300;
+      line-height: 1.1;
+      color: var(--dark);
+    }
+
+    .hero-text h1 em {
+      font-style: italic;
+      color: var(--rose);
+    }
+
+    .hero-text p {
+      margin-top: 16px;
+      color: var(--muted);
+      font-size: 15px;
+      font-weight: 300;
+      max-width: 380px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      margin-top: 28px;
+      background: var(--dark);
+      color: var(--cream);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 10px 22px;
+      border-radius: 50px;
+      text-decoration: none;
+    }
+
+    .hero-pill {
+      background: var(--blush);
+      color: var(--dark);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      font-style: italic;
+      padding: 18px 28px;
+      border-radius: 100px;
+      white-space: nowrap;
+    }
+
+    /* ─── SECTION TITLE ─── */
+    .section-header {
+      text-align: center;
+      padding: 60px 0 40px;
+    }
+
+    .section-header h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 400;
+      color: var(--dark);
+    }
+
+    .section-header h2 em {
+      font-style: italic;
+      color: var(--rose);
+    }
+
+    .section-header p {
+      color: var(--muted);
+      font-size: 14px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-top: 8px;
+    }
+
+    .title-rule {
+      display: block;
+      width: 60px;
+      height: 2px;
+      background: var(--accent);
+      margin: 16px auto 0;
+      border-radius: 2px;
+    }
+
+    /* ─── PRODUCT GRID ─── */
+    .shop-section {
+      padding: 0 4% 80px;
+    }
+
+    .product-card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(201, 115, 106, 0.12);
+      transition: box-shadow 0.3s, transform 0.3s;
+      cursor: pointer;
+    }
+
+    .product-card:hover {
+      box-shadow: 0 16px 48px rgba(201, 115, 106, 0.15);
+      transform: translateY(-4px);
+    }
+
+    .product-img-wrap {
+      overflow: hidden;
+      aspect-ratio: 3/3.2;
+      background: #f9ede6;
+    }
+
+    .product-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .product-card:hover .product-img-wrap img {
+      transform: scale(1.07);
+    }
+
+    .product-body {
+      padding: 16px 18px 18px;
+    }
+
+    .product-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 12px;
+      line-height: 1.3;
+    }
+
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .product-price {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--rose);
+    }
+
+    .add-cart-btn {
+      background: var(--dark);
+      color: var(--cream);
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.25s, transform 0.2s;
+    }
+
+    .add-cart-btn:hover {
+      background: var(--rose);
+      transform: scale(1.1);
+    }
+
+    .add-cart-btn.added {
+      background: #5a9e7c;
+    }
+
+    /* ─── CART SIDEBAR ─── */
+    .cart-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(30, 22, 18, 0.35);
+      backdrop-filter: blur(2px);
+      z-index: 299;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s;
+    }
+
+    .cart-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .cart-sidebar {
+      position: fixed;
+      top: 0;
+      right: -420px;
+      width: min(420px, 100vw);
+      height: 100vh;
+      background: #fffaf5;
+      z-index: 300;
+      display: flex;
+      flex-direction: column;
+      transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: -8px 0 40px rgba(30, 22, 18, 0.1);
+    }
+
+    .cart-sidebar.open {
+      right: 0;
+    }
+
+    .cart-header {
+      padding: 28px 28px 20px;
+      border-bottom: 1px solid rgba(201, 115, 106, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .cart-header h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      font-weight: 600;
+    }
+
+    .close-cart-btn {
+      background: none;
+      border: none;
+      font-size: 22px;
+      color: var(--muted);
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+
+    .close-cart-btn:hover {
+      color: var(--rose);
+    }
+
+    .cart-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 28px;
+    }
+
+    .cart-empty {
+      text-align: center;
+      margin-top: 60px;
+      color: var(--muted);
+    }
+
+    .cart-empty i {
+      font-size: 48px;
+      color: var(--blush);
+    }
+
+    .cart-empty p {
+      margin-top: 12px;
+      font-size: 14px;
+    }
+
+    .cart-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(201, 115, 106, 0.1);
+    }
+
+    .cart-item img {
+      width: 72px;
+      height: 72px;
+      object-fit: cover;
+      border-radius: 10px;
+      flex-shrink: 0;
+    }
+
+    .cart-item-info {
+      flex: 1;
+    }
+
+    .cart-item-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .cart-item-price {
+      font-size: 14px;
+      color: var(--rose);
+      font-weight: 500;
+      margin-top: 4px;
+    }
+
+    .qty-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .qty-btn {
+      background: var(--cream);
+      border: 1px solid rgba(201, 115, 106, 0.3);
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+
+    .qty-btn:hover {
+      background: var(--blush);
+    }
+
+    .qty-num {
+      font-size: 14px;
+      font-weight: 500;
+      min-width: 20px;
+      text-align: center;
+    }
+
+    .delete-btn {
+      background: none;
+      border: none;
+      color: #cbb3ab;
+      font-size: 18px;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+
+    .delete-btn:hover {
+      color: var(--rose);
+    }
+
+    .cart-footer {
+      padding: 20px 28px 30px;
+      border-top: 1px solid rgba(201, 115, 106, 0.18);
+    }
+
+    .cart-total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .cart-total-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .cart-total-value {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--rose);
+    }
+
+    .buy-now-btn {
+      width: 100%;
+      background: var(--dark);
+      color: var(--cream);
+      border: none;
+      padding: 14px;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    .buy-now-btn:hover {
+      background: var(--rose);
+      transform: scale(1.01);
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--dark);
+      color: rgba(253, 246, 238, 0.6);
+      text-align: center;
+      padding: 30px;
+      font-size: 13px;
+      letter-spacing: 1px;
+    }
+
+    footer span {
+      color: var(--rose);
+    }
+
+    /* ─── TOAST ─── */
+    .toast-msg {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--dark);
+      color: var(--cream);
+      padding: 12px 24px;
+      border-radius: 50px;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+      opacity: 0;
+      transition: opacity 0.3s, transform 0.3s;
+      z-index: 999;
+      pointer-events: none;
+    }
+
+    .toast-msg.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      .hero {
+        flex-direction: column;
+        padding: 48px 6% 40px;
+      }
+
+      .hero-pill {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <a href="#" class="logo">Joy's <span>Shop</span> ❤️</a>
+    <button class="cart-btn cartII" aria-label="Open cart">
+      <i class="ri-shopping-bag-line"></i>
+      <span class="cart-count-badge cart-item-count"></span>
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-text">
+      <h1>Curated with <em>love</em>,<br>just for you.</h1>
+      <p>Fashion, beauty, and little luxuries — everything you deserve, all in one place.</p>
+      <a href="#products" class="hero-tag">Shop Now →</a>
+    </div>
+    <div class="hero-pill">12 handpicked picks ✨</div>
+  </div>
+
+  <!-- CART OVERLAY -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+
+  <!-- CART SIDEBAR -->
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h2>Your Cart</h2>
+      <button class="close-cart-btn close-cart" aria-label="Close cart"><i class="ri-close-line"></i></button>
+    </div>
+    <div class="cart-body cart-content" id="cartContent">
+      <div class="cart-empty" id="emptyMsg">
+        <i class="ri-shopping-bag-3-line"></i>
+        <p>Your cart is empty.<br>Add something beautiful!</p>
+      </div>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span class="cart-total-label">Total</span>
+        <span class="cart-total-value total-price">₹0</span>
+      </div>
+      <button class="buy-now-btn btn-buy">Buy Now</button>
+    </div>
+  </div>
+
+  <!-- SHOP SECTION -->
+  <section class="shop-section" id="products">
+    <div class="section-header">
+      <p>Our Collection</p>
+      <h2>Shop <em>Products</em></h2>
+      <span class="title-rule"></span>
+    </div>
+
+    <div class="row g-4">
+
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="product-card">
+          <div class="product-img-wrap"><img
+              src="https://cdn.pixabay.com/photo/2023/05/06/01/34/t-shirt-7973404_1280.jpg" alt="Royal White T-shirt" />
+          </div>
+          <div class="product-body">
+            <p class="product-name">Royal White T-shirt</p>
+            <div class="product-footer">
+              <span class="price product-price">₹399</span>
+              <button class="add-cart-btn add-cart"><i class="ri-shopping-bag-line"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="product-card">
+          <div class="product-img-wrap"><img
+              src="https://m.media-amazon.com/images/I/716nLzqVPJL._AC_UL480_FMwebp_QL65_.jpg" alt="Corset top" /></div>
+          <div class="product-body">
+            <p class="product-name">Corset Top</p>
+            <div class="product-footer">
+              <span class="price product-price">₹599</span>
+              <button class="add-cart-btn add-cart"><i class="ri-shopping-bag-line"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="product-card">
+          <div class="product-img-wrap"><img
+              src="https://m.media-amazon.com/images/I/51y5f1cg7DL._AC_UL480_FMwebp_QL65_.jpg" alt="White crop top" />
+          </div>
+          <div class="product-body">
+            <p class="product-name">White Crop Top</p>
+            <div class="product-footer">
+              <span class="price product-price">₹199</span>
+              <button class="add-cart-btn add-cart"><i class="ri-shopping-bag-line"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="product-card">
+          <div class="product-img-wrap"><img
+              src="https://m.media-amazon.com/images/I/71BQnEDmiAL._AC_UL480_FMwebp_QL65_.jpg"
+              alt="Denim Mermaid Skirt" /></div>
+          <div class="product-body">
+            <p class="product-name">Denim Mermaid Skirt</p>
+            <div class="product-footer">
+              <span class="price product-price">₹999</span>
+              <button class="add-cart-btn add-cart"><i class="ri-shopping-bag-line"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="product-card">
+          <div class="product-img-wrap"><img
+              src="https://m.media-amazon.com/images/I/51JzkETonXL._AC_UL480_FMwebp_QL65_.jpg" alt="Dove Body wash" />
+          </div>
+          <div class="product-body">
+            <p class="product-name">Dove Body Wash [1L]</p>
+            <div class="product-footer">
+              <span class="price product-price">₹473</span>
+              <button class="add-cart-btn add-cart"><i class="ri-shopping-bag-line"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="product-card">
+          <div class="product-img-wrap"><img
+              src="https://m.media-amazon.com/images/I/51D0KRXlbLL._AC_UL480_FMwebp_QL65_.jpg"
+              alt="Raffello Chocolate" /></div>
+          <div class="product-body">
+            <p class="product-name">Raffello 3Pc Chocolate</p>
+            <div class="product-footer">
+              <span class="price product-price">₹59</span>
+              <button class="add-cart-btn add-cart"><i class="ri-shopping-bag-line"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="product-card">
+          <div class="product-img-wrap"><img
+              src="https://m.media-amazon.com/images/I/61JtL12dD6L._AC_UL480_FMwebp_QL65_.jpg" alt="Mars Lipstick" />
+          </div>
+          <div class="product-body">
+            <p class="product-name">Mars Lipstick Bollywood Shade-09</p>
+            <div class="product-footer">
+              <span class="price product-price">₹196</span>
+              <button class="add-cart-btn add-cart"><i class="ri-shopping-bag-line"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="product-card">
+          <div class="product-img-wrap"><img
+              src="https://m.media-amazon.com/images/I/51sP8yr42QL._AC_UL480_FMwebp_QL65_.jpg" alt="Ferrero Rocher" />
+          </div>
+          <div class="product-body">
+            <p class="product-name">Ferrero Rocher 3Pc Chocolate</p>
+            <div class="product-footer">
+              <span class="price product-price">₹157</span>
+              <button class="add-cart-btn add-cart"><i class="ri-shopping-bag-line"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="product-card">
+          <div class="product-img-wrap"><img
+              src="https://m.media-amazon.com/images/I/71daA5kpu5L._AC_UL480_FMwebp_QL65_.jpg"
+              alt="Miss Dior Perfume" /></div>
+          <div class="product-body">
+            <p class="product-name">Miss Dior Perfume 7ml</p>
+            <div class="product-footer">
+              <span class="price product-price">₹899</span>
+              <button class="add-cart-btn add-cart"><i class="ri-shopping-bag-line"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="product-card">
+          <div class="product-img-wrap"><img
+              src="https://m.media-amazon.com/images/I/41nmh5g+upL._AC_SX416_CB1169409_QL70_.jpg"
+              alt="Rice Water Toner" /></div>
+          <div class="product-body">
+            <p class="product-name">Rice Water Toner</p>
+            <div class="product-footer">
+              <span class="price product-price">₹1199</span>
+              <button class="add-cart-btn add-cart"><i class="ri-shopping-bag-line"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="product-card">
+          <div class="product-img-wrap"><img
+              src="https://m.media-amazon.com/images/I/71DOisS8xvL._AC_UL480_FMwebp_QL65_.jpg" alt="Monster Drink" />
+          </div>
+          <div class="product-body">
+            <p class="product-name">Monster Energy Drink</p>
+            <div class="product-footer">
+              <span class="price product-price">₹248</span>
+              <button class="add-cart-btn add-cart"><i class="ri-shopping-bag-line"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="product-card">
+          <div class="product-img-wrap"><img
+              src="https://m.media-amazon.com/images/I/616ihYK4ZLL._AC_UL480_FMwebp_QL65_.jpg"
+              alt="Flared Denim Jeans" /></div>
+          <div class="product-body">
+            <p class="product-name">Flared Denim Jeans</p>
+            <div class="product-footer">
+              <span class="price product-price">₹799</span>
+              <button class="add-cart-btn add-cart"><i class="ri-shopping-bag-line"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    Made with <span>❤️</span> by Joy &nbsp;·&nbsp; © 2025 Joy's Shop
+  </footer>
+
+  <!-- TOAST -->
+  <div class="toast-msg" id="toast">Added to cart!</div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    /* ─── DATA ─── */
+    let cart = [];
+
+    /* ─── SELECTORS ─── */
+    const cartSidebar = document.getElementById('cartSidebar');
+    const cartOverlay = document.getElementById('cartOverlay');
+    const cartContent = document.getElementById('cartContent');
+    const emptyMsg = document.getElementById('emptyMsg');
+    const totalPriceEl = document.querySelector('.total-price');
+    const badgeEl = document.querySelector('.cart-item-count');
+    const toast = document.getElementById('toast');
+
+    /* ─── OPEN / CLOSE CART ─── */
+    function openCart() {
+      cartSidebar.classList.add('open');
+      cartOverlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeCart() {
+      cartSidebar.classList.remove('open');
+      cartOverlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    document.querySelector('.cartII').addEventListener('click', openCart);
+    cartOverlay.addEventListener('click', closeCart);
+    document.querySelector('.close-cart').addEventListener('click', closeCart);
+
+    /* ─── TOAST ─── */
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    /* ─── ADD TO CART ─── */
+    document.querySelectorAll('.add-cart').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const card = btn.closest('.product-card');
+        const name = card.querySelector('.product-name').textContent;
+        const price = card.querySelector('.price').textContent;
+        const img = card.querySelector('img').src;
+        const num = parseInt(price.replace(/[₹,]/g, ''));
+
+        const existing = cart.find(i => i.name === name);
+        if (existing) {
+          existing.qty++;
+        } else {
+          cart.push({ name, price, img, num, qty: 1 });
+        }
+
+        btn.classList.add('added');
+        btn.innerHTML = '<i class="ri-check-line"></i>';
+        setTimeout(() => {
+          btn.classList.remove('added');
+          btn.innerHTML = '<i class="ri-shopping-bag-line"></i>';
+        }, 1200);
+
+        renderCart();
+        showToast(`${name} added!`);
+      });
+    });
+
+    /* ─── RENDER CART ─── */
+    function renderCart() {
+      // Remove old cart items (keep empty message)
+      cartContent.querySelectorAll('.cart-item').forEach(el => el.remove());
+
+      let total = 0;
+      let count = 0;
+
+      cart.forEach((item, idx) => {
+        total += item.num * item.qty;
+        count += item.qty;
+
+        const div = document.createElement('div');
+        div.className = 'cart-item';
+        div.innerHTML = `
+        <img src="${item.img}" alt="${item.name}"/>
+        <div class="cart-item-info">
+          <div class="cart-item-name">${item.name}</div>
+          <div class="cart-item-price">${item.price}</div>
+          <div class="qty-row">
+            <button class="qty-btn" data-action="dec" data-idx="${idx}">−</button>
+            <span class="qty-num">${item.qty}</span>
+            <button class="qty-btn" data-action="inc" data-idx="${idx}">+</button>
+          </div>
+        </div>
+        <button class="delete-btn" data-idx="${idx}"><i class="ri-delete-bin-line"></i></button>
+      `;
+        cartContent.appendChild(div);
+      });
+
+      emptyMsg.style.display = cart.length === 0 ? 'block' : 'none';
+      totalPriceEl.textContent = '₹' + total.toLocaleString('en-IN');
+
+      if (count > 0) {
+        badgeEl.style.display = 'flex';
+        badgeEl.textContent = count > 99 ? '99+' : count;
+      } else {
+        badgeEl.style.display = 'none';
+      }
+    }
+
+    /* ─── CART ACTIONS (qty / delete) ─── */
+    cartContent.addEventListener('click', e => {
+      const btn = e.target.closest('[data-action],[data-idx]');
+      if (!btn) return;
+      const idx = parseInt(btn.dataset.idx);
+
+      if (btn.dataset.action === 'inc') {
+        cart[idx].qty++;
+      } else if (btn.dataset.action === 'dec') {
+        cart[idx].qty--;
+        if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      } else if (btn.classList.contains('delete-btn')) {
+        cart.splice(idx, 1);
+      }
+      renderCart();
+    });
+
+    /* ─── BUY NOW ─── */
+    document.querySelector('.btn-buy').addEventListener('click', () => {
+      if (cart.length === 0) { showToast('Your cart is empty!'); return; }
+      cart = [];
+      renderCart();
+      closeCart();
+      setTimeout(() => {
+        showToast('Thank you for your order! 🎉');
+      }, 450);
+    });
+
+    /* init */
+    renderCart();
+  </script>
+
+</body>
+
+</html>
